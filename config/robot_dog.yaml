@@ -1,0 +1,44 @@
+# 智身科技机器狗默认配置
+# 可复制为 robot_dog.local.yaml 并覆盖本地值
+
+robot_dog:
+  name: "中狗V4"
+  manufacturer: "智身科技"
+  models: ["钢镚L1", "钢镚L2", "铜锤M1", "铜锤M1 Pro", "铜锤M1 Ultra"]
+
+network:
+  # 机器狗 WiFi 默认密码
+  wifi_password: "12345678"
+
+  # 算力板 SSH
+  ssh:
+    host: "192.168.168.100"
+    user: "jszr"
+
+  # RTSP 视频流地址
+  rtsp:
+    wifi:
+      front: "rtsp://192.168.234.1:8554/front"
+      back: "rtsp://192.168.234.1:8554/back"
+    g20:
+      front: "rtsp://192.168.144.144:8554/front"
+      back: "rtsp://192.168.144.144:8554/back"
+    ethernet:
+      front: "rtsp://192.168.168.168:8554/front"
+      back: "rtsp://192.168.168.168:8554/back"
+
+  # ROS2 默认 Domain ID（如需跨机通信）
+  ros_domain_id: 0
+
+ros2:
+  # 传感器 topic
+  topics:
+    front_lidar: "/front_lidar"
+    rear_lidar: "/rear_lidar"
+    front_lidar_imu: "/front_lidar/imu"
+    rear_lidar_imu: "/rear_lidar/imu"
+    central_imu: "/imu_driver/imu_central"
+    uss_left: "/uss_driver/uss_left/range"
+    uss_right: "/uss_driver/uss_right/range"
+    front_camera_compressed: "/front_camera/image_compressed"
+    rear_camera_compressed: "/rear_camera/image_compressed"
