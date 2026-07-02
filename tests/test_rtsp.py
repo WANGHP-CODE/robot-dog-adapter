@@ -3,6 +3,7 @@
 import unittest
 from unittest.mock import MagicMock, patch
 
+import cv2
 import numpy as np
 
 from src.rtsp_client import RTSPClient
